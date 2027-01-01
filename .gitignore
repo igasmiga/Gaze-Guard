@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+
+# Full-length recording; the short version is docs/demo.mp4
+/how-does-it-work.mp4
+
+# Created by a VS Code extension, contains local paths
+/.github/modernize/
