@@ -2,85 +2,87 @@
 
 # 👀 GazeGuard
 
-**Ucz się przed kamerą. Odwróć wzrok na zbyt długo, a Twoja przyszła kariera zacznie się głośno walić.**
+**Study in front of your webcam. Look away for too long and your future career starts to collapse, loudly.**
 
 ![Python](https://img.shields.io/badge/Python-3.11+-1b7446?logo=python&logoColor=white)
 ![MediaPipe](https://img.shields.io/badge/MediaPipe-Face%20Landmarker-4b9be0)
-![Offline](https://img.shields.io/badge/obraz%20z%20kamery-tylko%20lokalnie-d91f2b)
+![Privacy](https://img.shields.io/badge/camera%20video-stays%20on%20your%20computer-d91f2b)
 
-![Demo: skupienie, trzy poziomy alarmu i raport](docs/demo.gif)
+![Demo: focused studying, three alarm levels and the report](docs/demo.gif)
 
-[🎬 Zobacz film w lepszej jakości](docs/demo.mp4)
+[🎬 Watch the video in better quality](docs/demo.mp4)
 
 </div>
 
-## Co to robi?
+## What does it do?
 
-GazeGuard śledzi przez kamerę, gdzie patrzysz. Ekran i papierowe notatki liczą się jako nauka.
-Telefon, ściana i puste krzesło już nie. Im dłużej nie patrzysz, tym gorzej dla Twojego CV:
+GazeGuard uses your webcam to track where you are looking. Your screen and your paper notes count as
+studying. Your phone, the wall and an empty chair do not. The longer you look away, the worse it gets
+for your CV:
 
-| Poziom 1: ostrzeżenie | Poziom 2: CV się kurczy | Poziom 3: bezrobocie |
+| Level 1: warning | Level 2: CV shrinking | Level 3: unemployed |
 |:---:|:---:|:---:|
-| ![Poziom 1](docs/level1.png) | ![Poziom 2](docs/level2.png) | ![Poziom 3](docs/level3.png) |
-| Żółte tło i pierwsze memy | Szarość, kariera zamrożona | Syrena, pasek „BREAKING” i gołąb z Twoją posadą |
+| ![Level 1](docs/level1.png) | ![Level 2](docs/level2.png) | ![Level 3](docs/level3.png) |
+| Yellow background and the first memes | Everything turns grey, career frozen | A siren, breaking news and a pigeon with your job |
 
-Wystarczy wrócić wzrokiem do nauki, a alarm ucichnie.
+Look back at your work and the alarm stops.
 
-## Funkcje
+## Features
 
-- 🎯 **Kalibracja do Twojego wzroku**, około 20 sekund, także dla papierowych notatek
-- ⏱️ **Trzy tryby cierpliwości**: Normal (5, 15, 30 s), Strict (3, 8, 15 s) i Demo (2, 5, 9 s)
-- 📈 **Kariera**, która rośnie razem z czasem skupienia: od kandydata do noblisty
-- 🖼️ **Własne memy** wczytywane z dysku
-- 📊 **Raport** z osią czasu, listą alarmów i zapisem do CSV
-- 🧪 **Test dokładności**, który sprawdza, jak często program ma rację
+- 🎯 **Calibrated to your eyes** in about 20 seconds, with optional support for paper notes
+- ⏱️ **Three patience modes**: Normal (5, 15, 30 s), Strict (3, 8, 15 s) and Demo (2, 5, 9 s)
+- 📈 **A career** that grows with your focus time, from hopeful applicant to Nobel Prize winner
+- 🖼️ **Your own memes**, loaded from your computer
+- 📊 **A session report** with a timeline, a list of alarms and CSV export
+- 🧪 **An accuracy test** that shows how often the program is right
 
-## Uruchomienie
+## Getting started
 
-Potrzebujesz Pythona 3.11 lub nowszego i kamery. Program był sprawdzany na Windows 11 z Pythonem 3.11.
+You need a webcam and Python 3.11 or newer. Tested on Windows 11 with Python 3.11.
 
 ```bash
-cd app
+git clone https://github.com/igasmiga/Gaze-Guard.git
+cd Gaze-Guard/app
 python -m pip install -r requirements.txt
 python main.py
 ```
 
-Jeśli włączy się zła kamera, użyj `python main.py --camera 1`.
+If the wrong camera turns on, run `python main.py --camera 1`.
 
-## Jak używać
+## How to use it
 
-| 1. Ustawienia | 2. Kalibracja |
+| 1. Set up | 2. Calibrate |
 |:---:|:---:|
-| ![Ekran startowy](docs/start.png) | ![Kalibracja](docs/calibration.png) |
-| Wpisz imię, wybierz tryb i głośność | Patrz na kropkę i wykonuj polecenia (Esc przerywa) |
-| **3. Nauka** | **4. Raport** |
-| ![Sesja](docs/focus.png) | ![Raport](docs/report.png) |
-| Zegar liczy tylko czas skupienia | Zobacz, kiedy i na jak długo uciekał Ci wzrok |
+| ![Start screen](docs/start.png) | ![Calibration](docs/calibration.png) |
+| Enter your name, pick a mode and the alarm volume | Look at the dot and follow the instructions (Esc cancels) |
+| **3. Study** | **4. Check the report** |
+| ![Study session](docs/focus.png) | ![Report](docs/report.png) |
+| The clock only counts focused time | See when you drifted off and for how long |
 
-## Jak to działa
+## How it works
 
-1. **MediaPipe Face Landmarker** znajduje na twarzy 478 punktów, w tym tęczówki.
-2. Z ułożenia głowy i tęczówek program liczy **kierunek wzroku w stopniach**.
-3. Kalibracja wyznacza **strefę ekranu i strefę notatek**. Wszystko poza nimi to „away”.
-4. Zmiana musi trwać co najmniej **0,6 s**, więc mrugnięcie nie włącza alarmu.
+1. **MediaPipe Face Landmarker** finds 478 points on your face, including your irises.
+2. The program turns the position of your head and irises into a **gaze direction in degrees**.
+3. Calibration sets a **screen zone and a notes zone**. Anything outside them counts as looking away.
+4. A change has to last at least **0.6 s**, so blinking does not set off the alarm.
 
 <details>
-<summary><b>Pliki projektu</b></summary>
+<summary><b>Project files</b></summary>
 
-| Plik | Co robi |
+| File | What it does |
 |---|---|
-| `app/main.py` | start programu |
-| `app/app.py` | okno, kalibracja, sesja, raport, test dokładności |
-| `app/gaze.py` | przelicza punkty twarzy na kierunek wzroku |
-| `app/attention.py` | liczy czas skupienia i poziomy alarmu |
-| `app/camera.py` | kamera i rozpoznawanie twarzy |
-| `app/sound.py` | sygnały i syrena |
-| `app/memes.py` | rysunki i teksty memów |
-| `app/tests.py` | testy, uruchamiane w folderze `app` przez `python tests.py` |
-| `app/face_landmarker.task` | model MediaPipe; gdy go brakuje, program pobierze go sam |
+| `app/main.py` | starts the program |
+| `app/app.py` | window, calibration, study session, report, accuracy test |
+| `app/gaze.py` | turns face landmarks into a gaze direction |
+| `app/attention.py` | tracks focus time and alarm levels |
+| `app/camera.py` | webcam and face tracking |
+| `app/sound.py` | beeps and the siren |
+| `app/memes.py` | meme drawings and captions |
+| `app/tests.py` | tests; run `python tests.py` in the `app` folder |
+| `app/face_landmarker.task` | MediaPipe model; downloaded automatically if missing |
 
 </details>
 
-## Prywatność
+## Privacy
 
-Obraz z kamery jest przetwarzany tylko na Twoim komputerze. Program go nie nagrywa i nigdzie nie wysyła.
+Video is processed only on your computer. The program never records or uploads it.
